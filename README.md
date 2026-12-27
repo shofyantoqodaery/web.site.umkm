@@ -8,68 +8,92 @@ Banyak UMKM kuliner masih membeli bahan baku ikan secara manual ke pasar. Websit
 
 ## Fitur
 
-- **Hero section** berisi headline, badge keunggulan, tombol order WhatsApp, dan ringkasan statistik usaha
-- **Keunggulan layanan**: ikan bersih siap masak, harga langsung tambak, stok harian, garansi segar, dan kemitraan jangka panjang
+- **Hero section** berisi headline, badge keunggulan, tombol order WhatsApp, dan ringkasan pesanan
+- **Keunggulan layanan**: ikan bersih siap masak, harga grosir, stok dikonfirmasi dulu, potongan sesuai pesanan, dan kemitraan jangka panjang
 - **Katalog produk**: Ikan Patin, Lele, dan Gurame lengkap dengan harga per kg, minimum order, dan opsi potongan
-- **Testimoni pelanggan** dari warung, catering, dan rumah makan
+- **Form order** untuk memilih jenis ikan, berat, potongan, dan alamat, lengkap dengan perkiraan harga dan pesan WhatsApp otomatis
+- **Testimoni pelanggan**, muncul otomatis setelah testimoni asli diisi
 - **Paket harga**: Paket Makanan Kecil, Paket Catering & Rumah Makan, dan Paket Event & Arisan
-- **FAQ interaktif** (accordion) seputar kesegaran, pembayaran, ongkir, dan garansi
+- **FAQ interaktif** (accordion) seputar kesegaran, pembayaran, ongkir, dan keluhan
 - **Tombol WhatsApp melayang** yang selalu terlihat di layar
 - **Tampilan responsif** untuk HP, tablet, dan desktop
 - **Mode gelap otomatis** mengikuti pengaturan perangkat (`prefers-color-scheme`)
 - **Animasi scroll reveal** dan smooth scroll antar bagian halaman
-- **SEO dasar**: meta description dan atribut bahasa `id`
+- **Menu navigasi** yang tetap terlihat saat halaman digulir
+- **SEO dasar**: meta description, atribut bahasa `id`, dan pratinjau saat link dibagikan
 
 ## Teknologi
 
-- HTML5
+- React 19 dan Vite 8
 - CSS3 (CSS variables, Grid, Flexbox, animasi)
-- JavaScript (vanilla): IntersectionObserver, accordion FAQ, smooth scroll
 - Font: [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) via Google Fonts
 
-Tidak ada framework, library tambahan, maupun proses build.
+Prototipe awal (`ipo.html`) dibuat dengan HTML, CSS, dan JavaScript tanpa framework.
 
 ## Struktur Proyek
 
 ```
 web.site.umkm/
-├── ipo.html      # Halaman utama (HTML, CSS, dan JS dalam satu file)
-└── README.md     # Dokumentasi proyek
+├── Ikan-Segar/                    # Website utama (React + Vite)
+│   ├── index.html                 # Judul, deskripsi, dan pratinjau link
+│   ├── public/                    # Favicon, gambar pratinjau, syarat.html, dan privasi.html
+│   └── src/
+│       ├── dataUsaha.js           # Data usaha: nomor, harga, foto, testimoni, identitas
+│       ├── App.jsx                # Isi halaman
+│       ├── OrderForm.jsx          # Form order dan isi pesan WhatsApp
+│       └── App.css                # Tampilan
+├── web_site_UMKM/ipo.html         # Prototipe awal, tidak dipakai lagi
+└── README.md
 ```
 
 ## Cara Menjalankan
 
-1. Clone repositori:
-   ```bash
-   git clone https://github.com/shofyantoqodaery/web.site.umkm.git
-   ```
-2. Masuk ke folder proyek:
-   ```bash
-   cd web.site.umkm
-   ```
-3. Buka file `ipo.html` langsung di browser, atau jalankan server lokal, misalnya:
-   ```bash
-   python -m http.server 8000
-   ```
-   lalu buka `http://localhost:8000/ipo.html`.
+Butuh [Node.js](https://nodejs.org) versi 24 atau lebih baru.
+
+```bash
+git clone https://github.com/shofyantoqodaery/web.site.umkm.git
+cd web.site.umkm/Ikan-Segar
+npm install
+npm run dev
+```
+
+Perintah lain: `npm run build` (hasil siap publikasi di folder `dist`), `npm run preview` (melihat hasil build), dan `npm run lint` (memeriksa kode).
 
 ## Kustomisasi
 
-Sebelum dipublikasikan, sesuaikan bagian berikut di `ipo.html`:
+Hampir semua data usaha ada di `src/dataUsaha.js`. Cari tulisan `ISI` di file itu untuk melihat yang belum lengkap. Saat website dijalankan dengan `npm run dev`, data yang belum diisi muncul sebagai tanda kuning. Tanda itu tidak ikut ke website jadi.
 
-| Bagian | Yang perlu diubah |
+| Data di `src/dataUsaha.js` | Keterangan |
 | --- | --- |
-| Nomor WhatsApp | Ganti semua tautan `wa.me/...` dengan nomor aktif (format `62xxxxxxxxxx`) |
-| Nomor telepon | Ubah tautan `tel:` dan teks kontak di bagian CTA |
-| Harga & minimum order | Edit pada bagian produk dan paket harga |
-| Foto produk | Ganti atribut `src` gambar dengan foto asli ikan dan lokasi usaha |
-| Testimoni & statistik | Isi dengan data pelanggan dan angka usaha yang sebenarnya |
-| Sosial media & lokasi | Ganti tautan Instagram dan Google Maps di footer |
-| Warna tema | Ubah variabel warna di blok `:root` pada CSS |
+| `waNumber` | Nomor WhatsApp dan telepon untuk semua tombol (format `62xxxxxxxxxx`) |
+| `identity` | Alamat, jam buka, jadwal antar, dan NIB di bagian bawah halaman |
+| `policies` | Tautan Syarat & Ketentuan dan Kebijakan Privasi |
+| `testimonials` | Testimoni asli yang sudah diizinkan pemberinya |
+| `heroImage` dan `image` | Foto milik sendiri, disimpan di folder `public` |
+| `price` dan `minKg` | Harga eceran per kg dan minimum order, dipakai kartu produk, form order, dan daftar paket |
+| `subscriptionPrice` | Harga langganan per kg di Paket Catering & Rumah Makan |
+| `cuts` | Pilihan potongan di form order |
+
+Bagian lain:
+
+| Bagian | Lokasi |
+| --- | --- |
+| Isi paket, keunggulan, dan FAQ | `src/App.jsx` |
+| Syarat & Ketentuan dan Kebijakan Privasi | `public/syarat.html` dan `public/privasi.html`; perbarui bila nomor, alamat, ongkir, minimum order, atau cara bayar berubah |
+| Isi pesan WhatsApp | `buildMessage` di `src/OrderForm.jsx` |
+| Warna tema | Blok `:root` di `src/App.css` |
 
 ## Deploy
 
-Karena berupa situs statis, website ini bisa dipublikasikan gratis melalui GitHub Pages, Netlify, atau Vercel. Untuk GitHub Pages, pastikan file utama bernama `index.html` agar terbuka otomatis di alamat dasar situs.
+Website ini bisa dipublikasikan gratis di Netlify, yang membolehkan pemakaian komersial. Paket gratis GitHub Pages dan Vercel tidak ditujukan untuk situs bisnis.
+
+Pengaturan di Netlify:
+
+- Base directory: `Ikan-Segar`
+- Build command: `npm run build`
+- Publish directory: `Ikan-Segar/dist`
+
+Pratinjau link di WhatsApp membutuhkan alamat website lengkap. Di Netlify alamat terbaca otomatis. Di tempat lain, salin `.env.example` menjadi `.env` lalu isi `VITE_SITE_URL` sebelum build.
 
 ## Kontribusi
 
