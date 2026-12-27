@@ -229,7 +229,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* Tanda data yang belum diisi, hanya muncul saat npm run dev */
 .isi { display: block; width: fit-content; margin: 8px auto; padding: 4px 10px; border: 2px dashed #b45309; border-radius: 6px; background: #fef3c7; color: #78350f; font-size: .85rem; font-weight: 700; }
 .footer .isi { margin: 0; }
-.product-card .isi { margin-right: 8px; }
 
 @keyframes hero-enter {
   from { opacity: 0; transform: translateY(18px); }
@@ -271,10 +270,4 @@ ul { list-style: none; margin: 0; padding: 0; }
   .footer-grid { grid-template-columns: 1fr; }
   .wa-float { bottom: 16px; right: 16px; }
   .wa-float a { width: 56px; height: 56px; }
-}
-.wa-float a img {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-  border-radius: 50%;
 }

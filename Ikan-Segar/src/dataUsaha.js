@@ -26,13 +26,12 @@ export const policies = [
 export const testimonials = []
 
 // Foto utama, disimpan di folder public. heroAlt menjelaskan isi foto untuk pembaca layar.
-// Setelah semua gambar Pinterest diganti, hapus baris Pinterest di public/privasi.html.
 export const heroImage = '/foto-utama.webp'
 export const heroAlt = 'Pria berbaju batik dan berpeci hitam, tersenyum ke arah kamera'
 
 export const cuts = ['Utuh', 'Fillet', 'Steak', 'Cabe-cabean']
 
-// ISI: ganti "image" dengan foto sendiri. Simpan di folder public, lalu tulis contoh '/patin.webp'.
+// image = foto ikan di folder public.
 // price = harga eceran per kg, subscriptionPrice = harga langganan 50-200 kg per pekan.
 export const products = [
   {
@@ -41,7 +40,7 @@ export const products = [
     description: 'Daging putih tebal, sedikit duri, cocok untuk pecel, bakar, asam pedas, dan sup.',
     price: 32800,
     subscriptionPrice: 30800,
-    image: 'https://i.pinimg.com/1200x/ac/15/50/ac15505fd598a621100e83e01633a332.jpg',
+    image: '/patin.webp',
     options: ['Fillet tersedia', 'Steak 2cm'],
     minKg: 10,
   },
@@ -51,7 +50,7 @@ export const products = [
     description: 'Cocok untuk pecel lele, lele goreng tepung, dan lele bakar. Ukuran 4-6 ekor/kg.',
     price: 35800,
     subscriptionPrice: 32800,
-    image: 'https://i.pinimg.com/1200x/53/13/00/53130000a55ef338385c91343e8fcc7f.jpg',
+    image: '/lele.webp',
     options: ['Bersih total', 'Siap goreng'],
     minKg: 10,
   },
@@ -61,7 +60,7 @@ export const products = [
     description: 'Gurame 600-800 gram/ekor. Cocok untuk gurame bakar madu, asam manis, dan steak.',
     price: 60800,
     subscriptionPrice: 57800,
-    image: 'https://i.pinimg.com/1200x/5e/e1/17/5ee1175a51bca197680613f5a9453127.jpg',
+    image: '/gurame.webp',
     badge: 'Premium',
     badgeClass: 'badge-hot',
     options: ['Fillet premium', 'Steak tebal'],
