@@ -1,0 +1,341 @@
+import { useEffect, useState } from 'react'
+import OrderForm from './OrderForm.jsx'
+import { cuts, heroAlt, heroImage, identity, policies, products, testimonials, waNumber } from './dataUsaha.js'
+import './App.css'
+
+const waLink = (message) =>
+  `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`
+
+const features = [
+  ['✓', 'Bersih Total, Siap Masak', 'Dibersihkan: buang insang, perut, dan kulit bila diminta. Dipotong sesuai pesanan. Tinggal bumbu & masak.'],
+  ['▣', 'Harga Grosir', 'Harga per kg tertulis jelas di website, dengan harga khusus untuk langganan mulai 50 kg per pekan.'],
+  ['▤', 'Stok Dikonfirmasi Dulu', 'Stok, harga, dan jadwal antar kami konfirmasi lewat WhatsApp sebelum Anda membayar.'],
+  ['⬡', 'Potongan Sesuai Pesanan', 'Pilih utuh, fillet, steak, atau cabe-cabean tanpa biaya tambahan. Foto hasil potongan dapat dikirim sebelum pengiriman.'],
+  ['☏', 'Order Mudah via WhatsApp', 'Kirim pesanan, kami kirimkan foto ikan dan nota. Pembayaran melalui transfer bank atau QRIS.'],
+  ['★', 'Kemitraan Jangka Panjang', 'Prioritas stok untuk pelanggan rutin, harga khusus untuk volume besar, dan konsultasi menu gratis.'],
+]
+
+const faqs = [
+  ['Apakah ikan benar-benar segar?', 'Ikan dibersihkan dan dipotong di tempat kami sebelum diantar. Foto ikan dapat kami kirim lewat WhatsApp sebelum pengiriman.'],
+  ['Bagaimana cara order & pembayaran?', 'Klik tombol WhatsApp, sebutkan jenis ikan, berat, potongan, dan alamat. Kami kirim konfirmasi harga, nomor rekening/QRIS, lalu Anda dapat membayar. Pesanan diantar setelah pembayaran lunas.'],
+  ['Berapa minimum order & biaya antar?', 'Minimum 10 kg untuk Patin/Lele dan 5 kg untuk Gurame, dihitung dari ikan utuh sebelum dibersihkan. Ongkir Jabodetabek Rp15.000 dan gratis untuk pesanan di atas 50 kg.'],
+  ['Bisa meminta potongan khusus?', 'Bisa. Kami melayani fillet, steak, atau potongan cabe-cabean sesuai permintaan tanpa biaya tambahan. Foto hasil potongan dapat dikirim sebelum pengiriman.'],
+  ['Bagaimana jika ikan rusak atau tidak sesuai?', 'Kirim fotonya lewat WhatsApp secepatnya setelah pesanan diterima. Kami bahas solusinya bersama Anda.'],
+  ['Apakah ada diskon untuk langganan bulanan?', 'Ada. Paket catering dengan volume 50 kg atau lebih per pekan mendapat harga spesial, ongkir gratis, jadwal antar tetap, dan nota/faktur.'],
+]
+
+const menuItems = [
+  ['#fitur', 'Keunggulan'],
+  ['#produk', 'Produk'],
+  ['#order', 'Order'],
+  ...(testimonials.length > 0 ? [['#testimoni', 'Testimoni']] : []),
+  ['#cara-order', 'Harga'],
+  ['#faq', 'FAQ'],
+  ['#kontak', 'Kontak'],
+]
+
+function SiteHeader() {
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const closeOnEscape = (event) => event.key === 'Escape' && setOpen(false)
+    document.addEventListener('keydown', closeOnEscape)
+    return () => document.removeEventListener('keydown', closeOnEscape)
+  }, [open])
+
+  return (
+    <header className="site-header">
+      <div className="container">
+        <a href="#" className="site-logo">IkanSegarBersih</a>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="menu-utama" onClick={() => setOpen(!open)}>
+          {open ? 'Tutup' : 'Menu'}
+        </button>
+        <nav id="menu-utama" className={`site-menu ${open ? 'open' : ''}`} aria-label="Menu utama">
+          {menuItems.map(([href, label]) => (
+            <a href={href} key={href} onClick={() => setOpen(false)}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+function Stars({ count }) {
+  return (
+    <div className="testimonial-stars" role="img" aria-label={`${count} dari 5 bintang`}>
+      {Array.from({ length: count }, (_, index) => (
+        <span key={index}>★</span>
+      ))}
+    </div>
+  )
+}
+
+const priceList = (key) =>
+  products.map((product) => `${product.name.replace('Ikan ', '')} Rp${product[key].toLocaleString('id-ID')}/kg`)
+
+const isSamplePhoto = (src) => src.includes('pinimg.com')
+
+// Hanya terlihat saat "npm run dev", tidak ikut ke website jadi.
+function Isi({ children }) {
+  return import.meta.env.DEV ? <span className="isi">ISI: {children}</span> : null
+}
+
+function App() {
+  const [weights, setWeights] = useState({})
+  const setWeight = (id, kg) => setWeights((current) => ({ ...current, [id]: kg }))
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' },
+    )
+
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <>
+      <SiteHeader />
+
+      <main>
+      <section className="hero">
+        <div className="container">
+          <div className="hero-grid">
+            <div className="hero-content">
+              <div className="hero-badge-row">
+                <span className="badge badge-fresh">Siap Masak</span>
+                <span className="badge badge-new">Antar Gratis &gt;50kg</span>
+              </div>
+              <h1 className="hero-title">Ikan <span>Segar</span> Siap Masak untuk Bisnis UMKM Anda</h1>
+              <p className="hero-desc">Patin, Lele, & Gurame dibersihkan & dipotong di tempat. Pesan lewat WhatsApp, kami antar sampai tujuan.</p>
+              <div className="hero-actions">
+                <a href={waLink('Halo, saya mau order ikan segar untuk UMKM saya')} target="_blank" rel="noopener" className="btn btn-wa">Order via WhatsApp</a>
+                <a href="#produk" className="btn btn-outline">Lihat Produk & Harga</a>
+              </div>
+              <div className="hero-stats">
+                <div className="hero-stat"><span className="hero-stat-value">{products.length}</span><span className="hero-stat-label">Jenis Ikan</span></div>
+                <div className="hero-stat"><span className="hero-stat-value">{cuts.length}</span><span className="hero-stat-label">Pilihan Potongan</span></div>
+                <div className="hero-stat"><span className="hero-stat-value">{Math.min(...products.map(({ minKg }) => minKg))}kg</span><span className="hero-stat-label">Order Mulai Dari</span></div>
+                <div className="hero-stat"><span className="hero-stat-value">&gt;50kg</span><span className="hero-stat-label">Gratis Ongkir</span></div>
+              </div>
+            </div>
+            <div className="hero-visual">
+              <div className="hero-img-wrap">
+                {isSamplePhoto(heroImage) && <Isi>foto utama milik sendiri</Isi>}
+                <img src={heroImage} alt={heroAlt} loading="eager" />
+              </div>
+              <div className="hero-floating-cards" aria-hidden="true">
+                <div className="float-card"><div className="float-icon blue">✓</div><div className="float-text"><strong>Pilihan Bayar</strong><span>Transfer/QRIS</span></div></div>
+                <div className="float-card"><div className="float-icon orange">▣</div><div className="float-text"><strong>Siap Antar</strong><span>Area Jabodetabek</span></div></div>
+                <div className="float-card"><div className="float-icon green">⬡</div><div className="float-text"><strong>Bersih & Dipotong</strong><span>Sesuai Pesanan</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="features section" id="fitur">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">Kenapa Pilih Kami</span>
+            <h2 className="section-title">Dibangun untuk Kebutuhan UMKM Makanan</h2>
+            <p className="section-desc">Hemat waktu menyiapkan ikan, dari pembersihan sampai pemotongan.</p>
+          </div>
+          <div className="features-grid">
+            {features.map(([icon, title, description]) => (
+              <article className="feature-card reveal" key={title}>
+                <div className="feature-icon">{icon}</div>
+                <h3 className="feature-title">{title}</h3>
+                <p className="feature-desc">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="produk">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">Produk Kami</span>
+            <h2 className="section-title">3 Jenis Ikan Andalan UMKM</h2>
+            <p className="section-desc">Dibersihkan standar dapur: utuh, fillet, steak, atau cabe-cabean.</p>
+          </div>
+          <div className="products-grid">
+            {products.map((product) => (
+              <article className="product-card reveal" key={product.name}>
+                {product.badge && <span className={`product-badge badge ${product.badgeClass}`}>{product.badge}</span>}
+                {isSamplePhoto(product.image) && <Isi>foto {product.name} milik sendiri</Isi>}
+                <img className="product-img" src={product.image} alt={`${product.name} segar bersih`} loading="lazy" />
+                <div className="product-body">
+                  <h3 className="product-name">{product.name}</h3>
+                  <p className="product-desc">{product.description}</p>
+                  <div className="product-meta">{product.options.map((option) => <span className="badge badge-fresh" key={option}>{option}</span>)}</div>
+                  <div className="product-price">Rp {product.price.toLocaleString('id-ID')}<sub>/kg</sub></div>
+                  <p className="product-minimum">Min. order {product.minKg}kg | Gratis ongkir &gt;50kg</p>
+                  <div className="product-actions">
+                    <a href="#order" onClick={() => weights[product.id] || setWeight(product.id, String(product.minKg))} className="btn btn-primary" style={{ flex: 1 }}>Order {product.name.replace('Ikan ', '')}</a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="section-action reveal">
+            <a href={waLink('Halo, saya mau tanya stok dan harga terkini')} target="_blank" rel="noopener" className="btn btn-outline">Cek Stok & Harga Hari Ini</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="order section" id="order">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">Form Order</span>
+            <h2 className="section-title">Susun Pesanan Anda</h2>
+            <p className="section-desc">Isi berat ikan yang dibutuhkan, dihitung dari ikan utuh sebelum dibersihkan. Kosongkan yang tidak dipesan.</p>
+          </div>
+          <OrderForm products={products} weights={weights} onWeightChange={setWeight} waLink={waLink} />
+        </div>
+      </section>
+
+      {testimonials.length === 0 && <Isi>testimoni asli (bagian ini disembunyikan sampai ada isinya)</Isi>}
+      {testimonials.length > 0 && (
+        <section className="testimonials section" id="testimoni">
+          <div className="container">
+            <div className="section-header reveal">
+              <span className="section-tag">Testimoni</span>
+              <h2 className="section-title">Kata Pelanggan Kami</h2>
+            </div>
+            <div className="testimonials-grid">
+              {testimonials.map(({ name, role, text, rating }) => (
+                <article className="testimonial-card reveal" key={name}>
+                  {rating && <Stars count={rating} />}
+                  <p className="testimonial-text">&ldquo;{text}&rdquo;</p>
+                  <div className="testimonial-author">
+                    <div className="testimonial-avatar" aria-hidden="true">{name.split(' ').slice(0, 2).map((word) => word[0]).join('')}</div>
+                    <div><div className="testimonial-name">{name}</div><div className="testimonial-role">{role}</div></div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="pricing section" id="cara-order">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">Cara Order & Harga</span>
+            <h2 className="section-title">Mudah, Transparan, Tanpa Ribet</h2>
+            <p className="section-desc">Pilih paket yang cocok dengan skala bisnis Anda.</p>
+          </div>
+          <div className="pricing-grid">
+            {[
+              ['Paket Makanan Kecil', 'Cocok untuk warung makan, rumah makan kecil, dan stok 20-50kg/pekan', [...priceList('price'), 'Min. order 10kg (Gurame 5kg)', 'Ongkir Rp15.000 (gratis >50kg)'], 'Mau paket kecil 20kg campur', 'Order Paket Ini'],
+              ['Paket Catering & Rumah Makan', 'Volume 50-200kg/pekan, prioritas stok & harga spesial', [...priceList('subscriptionPrice'), 'Gratis ongkir Jabodetabek', 'Jadwal antar tetap', 'Nota & faktur'], 'Mau paket catering 100kg bulanan', 'Daftar Mitra Langganan'],
+              ['Paket Event & Arisan', 'Kebutuhan sekali besar untuk arisan, syukuran, atau event kantor', ['Pilihan ikan bebas', 'Min. 30kg total', 'Potongan custom', 'Antar sesuai jadwal', 'Bisa konsultasi resep'], 'Butuh ikan event 50kg besok', 'Konsultasi Event'],
+            ].map(([title, description, items, message, label], index) => (
+              <article className={`pricing-card reveal ${index === 1 ? 'popular' : ''}`} key={title}>
+                {index === 1 && <span className="pricing-popular-tag badge badge-fresh">Harga Lebih Hemat</span>}
+                <h3 className="pricing-title">{title}</h3>
+                <p className="pricing-desc">{description}</p>
+                <ul className="pricing-list">
+                  {items.map((item) => <li className="pricing-item" key={item}><span>✓</span>{item}</li>)}
+                </ul>
+                <a href={waLink(message)} target="_blank" rel="noopener" className={`btn ${index === 1 ? 'btn-primary' : 'btn-outline'}`} style={{ width: '100%' }}>{label}</a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="faq section" id="faq">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">Pertanyaan Umum</span>
+            <h2 className="section-title">Semua yang Perlu Anda Tahu</h2>
+            <p className="section-desc">Pertanyaan lain? Langsung chat WhatsApp, kami balas cepat.</p>
+          </div>
+          <div className="faq-list">
+            {faqs.map(([question, answer]) => (
+              <details className="faq-item reveal" key={question}>
+                <summary
+                  className="faq-question"
+                  onClick={(event) => {
+                    const currentItem = event.currentTarget.parentElement
+                    document.querySelectorAll('.faq-item[open]').forEach((item) => {
+                      if (item !== currentItem) item.removeAttribute('open')
+                    })
+                  }}
+                >
+                  {question}<span className="faq-icon">⌄</span>
+                </summary>
+                <div className="faq-answer">{answer}</div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="cta section" id="kontak">
+        <div className="container">
+          <h2 className="cta-title reveal">Siap Pesan Ikan untuk Usaha Anda?</h2>
+          <p className="cta-desc reveal">Ikan Patin, Lele, dan Gurame yang sudah dibersihkan dan siap masak.</p>
+          <div className="cta-actions">
+            <a href={waLink('Halo, saya mau coba order ikan segar untuk UMKM saya')} target="_blank" rel="noopener" className="btn btn-primary reveal">Order Sekarang via WhatsApp</a>
+            <a href={`tel:+${waNumber}`} className="btn btn-outline reveal">Hubungi Langsung</a>
+          </div>
+        </div>
+      </section>
+
+      </main>
+
+      <footer className="footer">
+        <div className="container">
+          <div className="footer-grid">
+            <div className="footer-brand">
+              <a href="#" className="footer-logo">IkanSegarBersih</a>
+              <p className="footer-desc">Ikan Patin, Lele, dan Gurame segar dibersihkan di tempat. Harga grosir untuk UMKM, warung, catering, dan rumah makan.</p>
+              <ul className="footer-links">
+                {identity.map(({ label, value }) => (value
+                  ? <li key={label}>{label}: {value}</li>
+                  : import.meta.env.DEV && <li key={label}><Isi>{label}</Isi></li>
+                ))}
+              </ul>
+            </div>
+            <nav><h4 className="footer-title">Produk</h4><ul className="footer-links"><li><a href="#produk">Ikan Patin</a></li><li><a href="#produk">Ikan Lele</a></li><li><a href="#produk">Ikan Gurame</a></li><li><a href="#cara-order">Paket & Harga</a></li></ul></nav>
+            <nav><h4 className="footer-title">Bantuan</h4><ul className="footer-links"><li><a href="#faq">FAQ</a></li><li><a href={waLink('Halo, saya mau bertanya')} target="_blank" rel="noopener">Chat WhatsApp</a></li><li><a href={`tel:+${waNumber}`}>Telepon</a></li><li><a href="#kontak">Kirim Pesan</a></li></ul></nav>
+            <nav><h4 className="footer-title">Info</h4><ul className="footer-links">{policies.map(({ label, url }) => (url
+              ? <li key={label}><a href={url}>{label}</a></li>
+              : import.meta.env.DEV && <li key={label}><Isi>halaman {label}</Isi></li>
+            ))}<li><a href="#faq">Keluhan Pesanan</a></li><li><a href="#cara-order">Jadi Mitra</a></li></ul></nav>
+          </div>
+          <div className="footer-bottom">
+            <p>&copy; {new Date().getFullYear()} IkanSegarBersih. Dibangun untuk UMKM Indonesia.</p>
+          </div>
+        </div>
+      </footer>
+
+      <div className="wa-float" aria-label="Chat WhatsApp">
+       <a
+          href={waLink('Halo, saya mau tanya tentang ikan segar')}
+          target="_blank"
+          rel="noopener"
+          aria-label="Order via WhatsApp"
+        >
+        <img src="https://i.pinimg.com/736x/28/af/d7/28afd71d9474a014395faca3c7c6edab.jpg" alt="" />
+        <span className="wa-tooltip">Order Cepat via WhatsApp</span>
+        </a>                      
+      </div>
+    </>
+  )
+}
+
+export default App
