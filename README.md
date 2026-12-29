@@ -9,7 +9,8 @@ Banyak UMKM kuliner masih membeli bahan baku ikan secara manual ke pasar. Websit
 ## Fitur
 
 - **Hero section** berisi headline, badge keunggulan, tombol order WhatsApp, dan ringkasan pesanan
-- **Keunggulan layanan**: ikan bersih siap masak, harga grosir, stok dikonfirmasi dulu, potongan sesuai pesanan, dan kemitraan jangka panjang
+- **Keunggulan layanan**: ikan bersih siap masak, potongan sesuai pesanan, dan kemitraan jangka panjang
+- **Cara order** dalam 4 langkah, dan **profil pengelola usaha**
 - **Katalog produk**: Ikan Patin, Lele, dan Gurame lengkap dengan harga per kg, minimum order, dan opsi potongan
 - **Form order** untuk memilih jenis ikan, berat, potongan, dan alamat, lengkap dengan perkiraan harga dan pesan WhatsApp otomatis
 - **Testimoni pelanggan**, muncul otomatis setelah testimoni asli diisi
@@ -70,6 +71,7 @@ Hampir semua data usaha ada di `src/dataUsaha.js`. Cari tulisan `ISI` di file it
 | `policies` | Tautan Syarat & Ketentuan dan Kebijakan Privasi |
 | `testimonials` | Testimoni asli yang sudah diizinkan pemberinya |
 | `heroImage` dan `image` | Foto milik sendiri, disimpan di folder `public` |
+| `manager` | Nama dan foto pengelola usaha |
 | `price` dan `minKg` | Harga eceran per kg dan minimum order, dipakai kartu produk, form order, dan daftar paket |
 | `subscriptionPrice` | Harga langganan per kg di Paket Catering & Rumah Makan |
 | `cuts` | Pilihan potongan di form order |

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import OrderForm from './OrderForm.jsx'
-import { cuts, heroAlt, heroImage, identity, policies, products, testimonials, waNumber } from './dataUsaha.js'
+import { cuts, heroAlt, heroImage, identity, manager, policies, products, testimonials, waNumber } from './dataUsaha.js'
 import './App.css'
 
 const waLink = (message) =>
@@ -8,11 +8,15 @@ const waLink = (message) =>
 
 const features = [
   ['✓', 'Bersih Total, Siap Masak', 'Dibersihkan: buang insang, perut, dan kulit bila diminta. Dipotong sesuai pesanan. Tinggal bumbu & masak.'],
-  ['▣', 'Harga Grosir', 'Harga per kg tertulis jelas di website, dengan harga khusus untuk langganan mulai 50 kg per pekan.'],
-  ['▤', 'Stok Dikonfirmasi Dulu', 'Stok, harga, dan jadwal antar kami konfirmasi lewat WhatsApp sebelum Anda membayar.'],
   ['⬡', 'Potongan Sesuai Pesanan', 'Pilih utuh, fillet, steak, atau cabe-cabean tanpa biaya tambahan. Foto hasil potongan dapat dikirim sebelum pengiriman.'],
-  ['☏', 'Order Mudah via WhatsApp', 'Kirim pesanan, kami kirimkan foto ikan dan nota. Pembayaran melalui transfer bank atau QRIS.'],
   ['★', 'Kemitraan Jangka Panjang', 'Prioritas stok untuk pelanggan rutin, harga khusus untuk volume besar, dan konsultasi menu gratis.'],
+]
+
+const steps = [
+  ['Isi form', 'Pilih ikan, berat, potongan, dan alamat, lalu kirim lewat WhatsApp.'],
+  ['Kami konfirmasi', 'Kami balas dengan stok, ongkir, jadwal antar, dan total harga.'],
+  ['Bayar', 'Transfer bank atau QRIS. Nota kami kirim lewat WhatsApp.'],
+  ['Kami antar', 'Pesanan diantar setelah lunas, sesuai jadwal yang disepakati.'],
 ]
 
 const faqs = [
@@ -25,11 +29,11 @@ const faqs = [
 ]
 
 const menuItems = [
-  ['#fitur', 'Keunggulan'],
   ['#produk', 'Produk'],
   ['#order', 'Order'],
   ...(testimonials.length > 0 ? [['#testimoni', 'Testimoni']] : []),
-  ['#cara-order', 'Harga'],
+  ['#paket', 'Harga'],
+  ['#fitur', 'Keunggulan'],
   ['#faq', 'FAQ'],
   ['#kontak', 'Kontak'],
 ]
@@ -140,25 +144,6 @@ function App() {
         </div>
       </section>
 
-      <section className="features section" id="fitur">
-        <div className="container">
-          <div className="section-header reveal">
-            <span className="section-tag">Kenapa Pilih Kami</span>
-            <h2 className="section-title">Dibangun untuk Kebutuhan UMKM Makanan</h2>
-            <p className="section-desc">Hemat waktu menyiapkan ikan, dari pembersihan sampai pemotongan.</p>
-          </div>
-          <div className="features-grid">
-            {features.map(([icon, title, description]) => (
-              <article className="feature-card reveal" key={title}>
-                <div className="feature-icon">{icon}</div>
-                <h3 className="feature-title">{title}</h3>
-                <p className="feature-desc">{description}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section" id="produk">
         <div className="container">
           <div className="section-header reveal">
@@ -178,7 +163,7 @@ function App() {
                   <div className="product-price">Rp {product.price.toLocaleString('id-ID')}<sub>/kg</sub></div>
                   <p className="product-minimum">Min. order {product.minKg}kg | Gratis ongkir &gt;50kg</p>
                   <div className="product-actions">
-                    <a href="#order" onClick={() => weights[product.id] || setWeight(product.id, String(product.minKg))} className="btn btn-primary" style={{ flex: 1 }}>Order {product.name.replace('Ikan ', '')}</a>
+                    <a href="#form-order" onClick={() => weights[product.id] || setWeight(product.id, String(product.minKg))} className="btn btn-primary" style={{ flex: 1 }}>Order {product.name.replace('Ikan ', '')}</a>
                   </div>
                 </div>
               </article>
@@ -193,9 +178,20 @@ function App() {
       <section className="order section" id="order">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-tag">Form Order</span>
-            <h2 className="section-title">Susun Pesanan Anda</h2>
-            <p className="section-desc">Isi berat ikan yang dibutuhkan, dihitung dari ikan utuh sebelum dibersihkan. Kosongkan yang tidak dipesan.</p>
+            <span className="section-tag">Cara Order</span>
+            <h2 className="section-title">Pesan dalam 4 Langkah</h2>
+          </div>
+          <ol className="steps reveal">
+            {steps.map(([title, description]) => (
+              <li className="step" key={title}>
+                <h3 className="step-title">{title}</h3>
+                <p className="step-desc">{description}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="order-intro" id="form-order">
+            <h3 className="order-heading">Susun Pesanan Anda</h3>
+            <p>Isi berat ikan yang dibutuhkan, dihitung dari ikan utuh sebelum dibersihkan. Kosongkan yang tidak dipesan.</p>
           </div>
           <OrderForm products={products} weights={weights} onWeightChange={setWeight} waLink={waLink} />
         </div>
@@ -225,10 +221,10 @@ function App() {
         </section>
       )}
 
-      <section className="pricing section" id="cara-order">
+      <section className="pricing section" id="paket">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-tag">Cara Order & Harga</span>
+            <span className="section-tag">Paket Harga</span>
             <h2 className="section-title">Mudah, Transparan, Tanpa Ribet</h2>
             <p className="section-desc">Pilih paket yang cocok dengan skala bisnis Anda.</p>
           </div>
@@ -248,6 +244,37 @@ function App() {
                 <a href={waLink(message)} target="_blank" rel="noopener" className={`btn ${index === 1 ? 'btn-primary' : 'btn-outline'}`} style={{ width: '100%' }}>{label}</a>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="features section" id="fitur">
+        <div className="container">
+          <div className="section-header reveal">
+            <span className="section-tag">Kenapa Pilih Kami</span>
+            <h2 className="section-title">Dibangun untuk Kebutuhan UMKM Makanan</h2>
+            <p className="section-desc">Hemat waktu menyiapkan ikan, dari pembersihan sampai pemotongan.</p>
+          </div>
+          <div className="features-grid">
+            {features.map(([icon, title, description]) => (
+              <article className="feature-card reveal" key={title}>
+                <div className="feature-icon">{icon}</div>
+                <h3 className="feature-title">{title}</h3>
+                <p className="feature-desc">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="pengelola">
+        <div className="container manager reveal">
+          <img className="manager-photo" src={manager.photo} alt={manager.alt} loading="lazy" />
+          <div>
+            <span className="section-tag">Pengelola Usaha</span>
+            <h2 className="section-title">{manager.name}</h2>
+            <p className="section-desc">Pengelola IkanSegarBersih di Pakansari, Cibinong. Punya pertanyaan soal stok, potongan, atau langganan? Tanyakan langsung lewat WhatsApp.</p>
+            <a href={waLink('Halo, saya mau bertanya tentang ikan segar')} target="_blank" rel="noopener" className="btn btn-outline">Tanya via WhatsApp</a>
           </div>
         </div>
       </section>
@@ -306,12 +333,12 @@ function App() {
                 ))}
               </ul>
             </div>
-            <nav><h4 className="footer-title">Produk</h4><ul className="footer-links"><li><a href="#produk">Ikan Patin</a></li><li><a href="#produk">Ikan Lele</a></li><li><a href="#produk">Ikan Gurame</a></li><li><a href="#cara-order">Paket & Harga</a></li></ul></nav>
+            <nav><h4 className="footer-title">Produk</h4><ul className="footer-links"><li><a href="#produk">Ikan Patin</a></li><li><a href="#produk">Ikan Lele</a></li><li><a href="#produk">Ikan Gurame</a></li><li><a href="#paket">Paket & Harga</a></li></ul></nav>
             <nav><h4 className="footer-title">Bantuan</h4><ul className="footer-links"><li><a href="#faq">FAQ</a></li><li><a href={waLink('Halo, saya mau bertanya')} target="_blank" rel="noopener">Chat WhatsApp</a></li><li><a href={`tel:+${waNumber}`}>Telepon</a></li><li><a href="#kontak">Kirim Pesan</a></li></ul></nav>
             <nav><h4 className="footer-title">Info</h4><ul className="footer-links">{policies.map(({ label, url }) => (url
               ? <li key={label}><a href={url}>{label}</a></li>
               : import.meta.env.DEV && <li key={label}><Isi>halaman {label}</Isi></li>
-            ))}<li><a href="#faq">Keluhan Pesanan</a></li><li><a href="#cara-order">Jadi Mitra</a></li></ul></nav>
+            ))}<li><a href="#faq">Keluhan Pesanan</a></li><li><a href="#paket">Jadi Mitra</a></li></ul></nav>
           </div>
           <div className="footer-bottom">
             <p>&copy; {new Date().getFullYear()} IkanSegarBersih. Dibangun untuk UMKM Indonesia.</p>

@@ -26,8 +26,16 @@ export const policies = [
 export const testimonials = []
 
 // Foto utama, disimpan di folder public. heroAlt menjelaskan isi foto untuk pembaca layar.
+// Foto: Pexels (https://www.pexels.com/photo/12954698/), bebas dipakai untuk usaha.
 export const heroImage = '/foto-utama.webp'
-export const heroAlt = 'Pria berbaju batik dan berpeci hitam, tersenyum ke arah kamera'
+export const heroAlt = 'Ikan segar di talenan kayu dengan bawang merah, bawang putih, dan daun segar'
+
+// Pengelola usaha, tampil di bagian "Pengelola Usaha".
+export const manager = {
+  name: 'Darianto',
+  photo: '/pengelola.webp',
+  alt: 'Darianto berbaju batik dan berpeci hitam, tersenyum',
+}
 
 export const cuts = ['Utuh', 'Fillet', 'Steak', 'Cabe-cabean']
 
